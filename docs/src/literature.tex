@@ -1,0 +1,23 @@
+\section{Значимые фрагменты программы}
+
+Создание канала с закрытием исходных дескрипторов при exec:
+\lstinputlisting[language=C,firstline=64,lastline=75]{inc/os_unix.c}
+
+Создание потомка и перенаправление стандартных потоков:
+\lstinputlisting[language=C,firstline=97,lastline=125]{inc/os_unix.c}
+
+Получение статуса завершения:
+\lstinputlisting[language=C,firstline=127,lastline=145]{inc/os_unix.c}
+
+Вычисление, запись суммы и ответ родителю:
+\lstinputlisting[language=C,firstline=82,lastline=105]{inc/child.c}
+
+Полные исходники находятся в \texttt{common/}, \texttt{os/}, \texttt{src/}.
+Копии в \texttt{docs/inc/} используются только для сборки отчёта.
+
+\section{Литература}
+\begin{enumerate}
+\item Man-страницы Linux: pipe2(2), fork(2), dup2(2), execve(2), waitpid(2), pipe(7).
+\item Репозиторий курса: \MYhref{https://github.com/Yadroff/Operation-Systems}{Operation-Systems}.
+\item Шаблон отчёта: \MYhref{https://github.com/Yadroff/OS_report_template}{OS\_report\_template}.
+\end{enumerate}

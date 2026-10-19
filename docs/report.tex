@@ -1,0 +1,19 @@
+\documentclass[pdf, unicode, 12pt, a4paper, oneside, fleqn]{article}
+
+\usepackage{styles/log-style}
+\begin{document}
+
+% Listings one size smaller: source lines (up to 94 characters) fit
+% the text width without wrapping.
+\lstset{basicstyle=\scriptsize\ttfamily}
+
+\graphicspath{ {./img/} }
+
+\input{src/titlepage}
+\input{src/problem}
+\input{src/src}
+\input{src/benchmark}
+\input{src/thinks}
+\input{src/literature}
+
+\end{document}

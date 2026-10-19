@@ -1,0 +1,121 @@
+31457 execve("./build/parent", ["./build/parent"], 0x7ffdb0aed0c8 /* 37 vars */) = 0
+31457 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+31457 close(3)                          = 0
+31457 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+31457 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0@\0\0\0\0\0\0\0\360\320!\0\0\0\0\0\0\0\0\0@\08\0\16\0@\0B\0A\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0p>\36\0\0\0\0\0p>\36\0\0\0\0\0p>\36\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\340\177\2\0\0\0\0\0\340\177\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\200\2\0\0\0\0\0\0\200\2\0\0\0\0\0"..., 832) = 832
+31457 close(3)                          = 0
+31457 write(2, "parent: pid=31457 tid=31457\n", 28) = 28
+31457 write(2, "result file name: ", 18) = 18
+31457 read(0, "results_strace.txt\n1 2 3\n10 20 30\n-5 2 1\nabc\nexit\n", 4096) = 50
+31457 pipe2([3, 4], O_CLOEXEC)          = 0
+31457 pipe2([5, 6], O_CLOEXEC)          = 0
+31457 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7e79d69dda10) = 31458
+31457 close(3)                          = 0
+31458 dup2(3, 0 <unfinished ...>
+31457 close(6 <unfinished ...>
+31458 <... dup2 resumed>)               = 0
+31457 <... close resumed>)              = 0
+31458 dup2(6, 1 <unfinished ...>
+31457 read(5,  <unfinished ...>
+31458 <... dup2 resumed>)               = 1
+31458 execve("/home/kirill/work/os_lab2/build/child", ["child", "results_strace.txt"], 0x7ffc12f15018 /* 37 vars */) = 0
+31458 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+31458 close(3)                          = 0
+31458 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+31458 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0@\0\0\0\0\0\0\0\360\320!\0\0\0\0\0\0\0\0\0@\08\0\16\0@\0B\0A\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0p>\36\0\0\0\0\0p>\36\0\0\0\0\0p>\36\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\340\177\2\0\0\0\0\0\340\177\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\200\2\0\0\0\0\0\0\200\2\0\0\0\0\0"..., 832) = 832
+31458 close(3)                          = 0
+31458 write(2, "child: pid=31458 tid=31458 ppid=31457\n", 38) = 38
+31458 openat(AT_FDCWD, "results_strace.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 3
+31458 write(1, "READY 31458\n", 12 <unfinished ...>
+31457 <... read resumed>"READY 31458\n", 4096) = 12
+31458 <... write resumed>)              = 12
+31457 write(1, "READY 31458", 11 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 11
+31457 write(1, "\n", 1)                 = 1
+31457 write(2, "> ", 2)                 = 2
+31457 write(4, "1 2 3", 5)              = 5
+31458 <... read resumed>"1 2 3", 4096)  = 5
+31457 write(4, "\n", 1 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 1
+31458 <... read resumed>"\n", 4096)     = 1
+31457 read(5,  <unfinished ...>
+31458 write(3, "6\n", 2)                = 2
+31458 write(1, "SUM 6 3\n", 8 <unfinished ...>
+31457 <... read resumed>"SUM 6 3\n", 4096) = 8
+31458 <... write resumed>)              = 8
+31457 write(1, "SUM 6 3", 7 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 7
+31457 write(1, "\n", 1)                 = 1
+31457 write(2, "> ", 2)                 = 2
+31457 write(4, "10 20 30", 8)           = 8
+31458 <... read resumed>"10 20 30", 4096) = 8
+31457 write(4, "\n", 1 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 1
+31458 <... read resumed>"\n", 4096)     = 1
+31457 read(5,  <unfinished ...>
+31458 write(3, "60\n", 3)               = 3
+31458 write(1, "SUM 60 3\n", 9 <unfinished ...>
+31457 <... read resumed>"SUM 60 3\n", 4096) = 9
+31458 <... write resumed>)              = 9
+31457 write(1, "SUM 60 3", 8 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 8
+31457 write(1, "\n", 1)                 = 1
+31457 write(2, "> ", 2)                 = 2
+31457 write(4, "-5 2 1", 6)             = 6
+31458 <... read resumed>"-5 2 1", 4096) = 6
+31457 write(4, "\n", 1 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 1
+31458 <... read resumed>"\n", 4096)     = 1
+31457 read(5,  <unfinished ...>
+31458 write(3, "-2\n", 3)               = 3
+31458 write(1, "SUM -2 3\n", 9 <unfinished ...>
+31457 <... read resumed>"SUM -2 3\n", 4096) = 9
+31458 <... write resumed>)              = 9
+31457 write(1, "SUM -2 3", 8 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 8
+31457 write(1, "\n", 1)                 = 1
+31457 write(2, "> ", 2)                 = 2
+31457 write(4, "abc", 3)                = 3
+31458 <... read resumed>"abc", 4096)    = 3
+31457 write(4, "\n", 1 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 1
+31458 <... read resumed>"\n", 4096)     = 1
+31457 read(5,  <unfinished ...>
+31458 write(1, "ERR line \"abc\" is not a set of int numbers\n", 43 <unfinished ...>
+31457 <... read resumed>"ERR line \"abc\" is not a set of int numbers\n", 4096) = 43
+31458 <... write resumed>)              = 43
+31457 write(1, "ERR line \"abc\" is not a set of int numbers", 42 <unfinished ...>
+31458 read(0,  <unfinished ...>
+31457 <... write resumed>)              = 42
+31457 write(1, "\n", 1)                 = 1
+31457 write(2, "> ", 2)                 = 2
+31457 close(4)                          = 0
+31458 <... read resumed>"", 4096)       = 0
+31457 read(5,  <unfinished ...>
+31458 write(1, "BYE 64 3\n", 9 <unfinished ...>
+31457 <... read resumed>"BYE 64 3\n", 4096) = 9
+31458 <... write resumed>)              = 9
+31457 write(1, "BYE 64 3", 8 <unfinished ...>
+31458 close(3 <unfinished ...>
+31457 <... write resumed>)              = 8
+31457 write(1, "\n", 1 <unfinished ...>
+31458 <... close resumed>)              = 0
+31457 <... write resumed>)              = 1
+31458 exit_group(0 <unfinished ...>
+31457 read(5,  <unfinished ...>
+31458 <... exit_group resumed>)         = ?
+31457 <... read resumed>"", 4096)       = 0
+31458 +++ exited with 0 +++
+31457 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=31458, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+31457 close(5)                          = 0
+31457 wait4(31458, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 31458
+31457 exit_group(0)                     = ?
+31457 +++ exited with 0 +++

@@ -1,0 +1,58 @@
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug > /dev/null
+cmake --build build -j
+gmake[1]: Entering directory '/home/kirill/work/os_lab2/build'
+gmake[2]: Entering directory '/home/kirill/work/os_lab2/build'
+gmake[3]: Entering directory '/home/kirill/work/os_lab2/build'
+Consolidate compiler generated dependencies of target common
+gmake[3]: Leaving directory '/home/kirill/work/os_lab2/build'
+[ 25%] Built target common
+gmake[3]: Entering directory '/home/kirill/work/os_lab2/build'
+Consolidate compiler generated dependencies of target os
+gmake[3]: Leaving directory '/home/kirill/work/os_lab2/build'
+[ 50%] Built target os
+gmake[3]: Entering directory '/home/kirill/work/os_lab2/build'
+gmake[3]: Entering directory '/home/kirill/work/os_lab2/build'
+Consolidate compiler generated dependencies of target parent
+Consolidate compiler generated dependencies of target child
+gmake[3]: Leaving directory '/home/kirill/work/os_lab2/build'
+gmake[3]: Leaving directory '/home/kirill/work/os_lab2/build'
+[100%] Built target child
+[100%] Built target parent
+gmake[2]: Leaving directory '/home/kirill/work/os_lab2/build'
+gmake[1]: Leaving directory '/home/kirill/work/os_lab2/build'
+bash ./tests/smoke_test.sh /home/kirill/work/os_lab2/build/parent /home/kirill/work/os_lab2/build/child
+  ok   1.1 exit code 0
+  ok   1.2 sums 6 and 60 are written to the file
+  ok   1.3 summary line BYE 66 2 is sent to the parent
+  ok   1.4 no child process is left
+  ok   1.5 both programs print pid and tid
+  ok   1.6 the pid in READY equals the pid printed by the child
+  ok   2.1 exit code 0
+  ok   2.2 the sum 10 is written to the file
+  ok   3.1 exit code 0
+  ok   3.2 the file holds a single line
+  ok   4.1 exit code 0
+  ok   4.2 the parent receives ERR
+  ok   4.3 only the correct command reaches the file
+  ok   5.1 the number out of int is rejected
+  ok   5.2 the sum of the limit values is stored
+  ok   6.1 the long line is refused by the parent
+  ok   6.2 the next command is processed
+  ok   7.1 the child exit code is returned by the parent
+  ok   7.2 the message FATAL 3 is received
+  ok   8.1 exit code 0
+  ok   8.2 the file holds 200 lines
+  ok   8.3 the last sum is correct
+  ok   9.1 the child was killed during the session
+  ok   9.2 the parent detected the broken pipe and finished (code 137)
+  ok   9.3 the broken pipe is reported
+  ok   9.4 the results written before the crash are kept
+  ok   10.0 the child answered the first command
+  ok   10.1 the child finished by itself after the parent died
+  ok   10.2 the data is written to the file
+  ok   11.1 SIGINT is delivered to the parent
+  ok   11.2 the parent finishes with code 130
+  ok   11.3 no processes are left
+  ok   11.4 the data collected before Ctrl+C is on disk
+
+TOTAL: passed 33, failed 0

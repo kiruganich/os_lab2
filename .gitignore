@@ -1,0 +1,49 @@
+# IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Build directories
+/build/
+/out/
+/cmake-build-*/
+
+# Accidental in-source CMake build
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/VSInheritEnvironments.txt
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+/parent
+/child
+
+# Program output
+/results*.txt
+/r.txt
+
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
+# OS files
+.DS_Store
+Thumbs.db

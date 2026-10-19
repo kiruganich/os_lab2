@@ -1,0 +1,18 @@
+31457 pipe2([3, 4], O_CLOEXEC)          = 0
+31457 pipe2([5, 6], O_CLOEXEC)          = 0
+31457 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7e79d69dda10) = 31458
+31458 dup2(3, 0)               = 0
+31458 dup2(6, 1)               = 1
+31458 execve("/home/kirill/work/os_lab2/build/child", ["child", "results_strace.txt"], 0x7ffc12f15018 /* 37 vars */) = 0
+31458 openat(AT_FDCWD, "results_strace.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 3
+31457 write(4, "1 2 3", 5)              = 5
+31458 read(0, "1 2 3", 4096)  = 5
+31457 write(4, "\n", 1)              = 1
+31458 read(0, "\n", 4096)     = 1
+31458 write(3, "6\n", 2)                = 2
+31457 read(5, "SUM 6 3\n", 4096) = 8
+31457 close(4)                          = 0
+31458 read(0, "", 4096)       = 0
+31457 read(5, "BYE 64 3\n", 4096) = 9
+31458 write(1, "BYE 64 3\n", 9)              = 9
+31457 wait4(31458, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 31458
